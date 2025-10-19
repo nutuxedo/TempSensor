@@ -15,7 +15,16 @@ DHT dht11(DHT11_PIN, DHT11);
 
 void setup() {
   Serial.begin(9600);
-  dht11.begin(); // initialize the sensor
+  // initialize the sensor
+  dht11.begin();
+
+  // Ensure LED pins are configured for output so digitalWrite() reliably controls them.
+  // (Previously pinMode wasn't set; setting it avoids undefined behavior on some boards.)
+  pinMode(REDLED_PIN, OUTPUT);
+  pinMode(GRNLED_PIN, OUTPUT);
+  // Start with both LEDs off
+  digitalWrite(REDLED_PIN, LOW);
+  digitalWrite(GRNLED_PIN, LOW);
 }
 
 void loop() {
@@ -23,7 +32,7 @@ void loop() {
   delay(2000);
 
   // read humidity
-  float humi  = dht11.readHumidity();
+  float humi = dht11.readHumidity();
   // read temperature as Celsius
   float tempC = dht11.readTemperature();
   // read temperature as Fahrenheit
@@ -37,7 +46,7 @@ void loop() {
     Serial.print(humi);
     Serial.print("%");
 
-    Serial.print("  |  "); 
+    Serial.print("  |  ");
 
     Serial.print("Temperature: ");
     Serial.print(tempC);
@@ -45,13 +54,13 @@ void loop() {
     Serial.print(tempF);
     Serial.println("°F");
   }
-  
+
   // led will turn on when a certain temp reaches
   if (tempC >= 30) {
     Serial.print("\nConsider cooling down the room!");
     digitalWrite(GRNLED_PIN, LOW);
     digitalWrite(REDLED_PIN, HIGH);
-  } else { // green led = good to go
+  } else {  // green led = good to go
     digitalWrite(REDLED_PIN, LOW);
     digitalWrite(GRNLED_PIN, HIGH);
   }
