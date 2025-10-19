@@ -1,0 +1,14 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  // For older VS Code versions that still read this
+  "python.pythonPath": "${workspaceFolder}/.venv/bin/python",
+  // Add extraPaths so the language server can resolve packages installed in the user and system site-packages
+  "python.analysis.extraPaths": [
+  "/home/rj/.local/lib/python3.13/site-packages",
+  "${workspaceFolder}/.venv/lib64/python3.13/site-packages",
+    "/usr/local/lib64/python3.13/site-packages",
+    "/usr/local/lib/python3.13/site-packages",
+    "/usr/lib64/python3.13/site-packages",
+    "/usr/lib/python3.13/site-packages"
+  ]
+}

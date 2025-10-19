@@ -130,5 +130,6 @@ If you don't know the serial port, check `dmesg` after plugging in or list `/dev
 - Don't change Serial baud rate or pin numbers without confirming — these are likely tied to the user's wiring and expectations.
 
 If something here is unclear or you'd like me to include additional examples (e.g., arduino-cli setup steps for your exact board FQBN), tell me which board and I will update the instructions.
-## What this project does (big picture)
-ok 
+
+## Know this
+The user is an beginner and is really interested to know this and if doing tasks, please explain it simply but not too simple and also add references online if needed or if the user asks so they can have the opportunity to learn

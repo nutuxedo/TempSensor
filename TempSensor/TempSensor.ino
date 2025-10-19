@@ -55,6 +55,18 @@ void loop() {
     Serial.println("°F");
   }
 
+    // Machine-readable metric line for external logging tools (CSV-friendly).
+    // Format: METRIC:millis(),tempC,tempF,humi
+    // Example: METRIC:123456,25.3,77.5,53.2
+    Serial.print("METRIC:");
+    Serial.print(millis());
+    Serial.print(",");
+    Serial.print(tempC);
+    Serial.print(",");
+    Serial.print(tempF);
+    Serial.print(",");
+    Serial.println(humi);
+
   // led will turn on when a certain temp reaches
   if (tempC >= 30) {
     Serial.print("\nConsider cooling down the room!");
