@@ -1,0 +1,1 @@
+# TempSensor — Arduino DHT11 demo with Python logger
